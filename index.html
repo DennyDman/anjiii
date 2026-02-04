@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anjali ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* Flying Hearts */
+.flying-hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.heart-fly{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:fly 6s linear infinite;
+}
+@keyframes fly{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Pages */
+.page{
+  display:none;
+  text-align:center;
+  width:90%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  z-index:1;
+}
+.page.active{display:block;}
+
+h1{margin-bottom:12px;}
+p{margin-bottom:15px;}
+
+.name{
+  font-size:20px;
+  font-weight:bold;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#yes{background:white;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:white;position:absolute;}
+
+.buttons{position:relative;height:120px;}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.gallery img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+.gallery img:hover{transform:scale(1.05);}
+
+.heart{
+  font-size:38px;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+.gif{
+  width:150px;
+  height:150px;
+  border-radius:12px;
+  border:2px solid white;
+  margin:10px auto;
+}
+
+/* ZOOM OVERLAY */
+.zoom-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.zoom-overlay img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(255,255,255,0.4);
+}
+.zoom-overlay span{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flying-hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="heart">❤️</div>
+  <div class="name">Anjali ❤️</div>
+  <h1>Will You Be My Valentine?</h1>
+  <p>You make my heart skip a beat 💕</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <img class="gif" src="https://media.giphy.com/media/3o6ZsYiLhhx1gEONH6/giphy.gif">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="heart">💖</div>
+  <h1>Yay Anji 😍</h1>
+  <p>I knew you would say yes ❤️</p>
+  <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Our Memories 📸</h1>
+  <p>Tap photo to zoom 💕</p>
+
+  <div class="gallery">
+    <img src="image/photo1.jpg" onclick="openZoom(this.src)">
+    <img src="image/photo2.jpg" onclick="openZoom(this.src)">
+  </div>
+
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="heart">💘</div>
+  <h1>Why I Choose You</h1>
+  <p>💖 You make me smile</p>
+  <p>💖 You understand me</p>
+  <p>💖 You are my safe place</p>
+  <p>💖 You support me always</p>
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="heart">💞💞💞</div>
+  <h1>You’re Special 😘</h1>
+  <p>Every day with you feels magical ✨</p>
+  <img class="gif" src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif">
+  <button onclick="nextPage(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <div class="heart">❤️❤️❤️</div>
+  <h1>Heyy Anji ❤️</h1>
+  <p>Happy Valentine’s Day 😘</p>
+  <img class="gif" src="https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif">
+</div>
+
+<!-- ZOOM -->
+<div class="zoom-overlay" id="zoomBox" onclick="closeZoom()">
+  <span>✖</span>
+  <img id="zoomImg">
+</div>
+
+<script>
+/* flying hearts */
+const hearts=document.getElementById("hearts");
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart-fly";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+/* page switch */
+document.getElementById("yes").onclick=()=>nextPage(2);
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+/* NO button magic */
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+noBtn.addEventListener("click",()=>{
+  let ns=parseFloat(noBtn.dataset.s||1)*0.85;
+  let ys=parseFloat(yesBtn.dataset.s||1)*1.15;
+  noBtn.dataset.s=ns;
+  yesBtn.dataset.s=ys;
+  noBtn.style.transform=`scale(${ns})`;
+  yesBtn.style.transform=`scale(${ys})`;
+  noBtn.style.left=Math.random()*120+"px";
+  noBtn.style.top=Math.random()*60+"px";
+});
+
+/* IMAGE ZOOM */
+function openZoom(src){
+  document.getElementById("zoomImg").src=src;
+  document.getElementById("zoomBox").style.display="flex";
+}
+function closeZoom(){
+  document.getElementById("zoomBox").style.display="none";
+}
+</script>
+
+</body>
+</html>
